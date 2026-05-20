@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Inventory Items - Browse, search, and manage all inventory products with filters and bulk actions.">
+    <title>Inventory Items - Inventory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Filter Panel -->
+        <aside class="sidebar" style="width: 260px; padding: 0;">
+            <div class="sidebar-header" style="padding: var(--space-5);">
+                <a href="index.html" class="sidebar-brand">
+                    <div class="sidebar-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 18px; height: 18px;">
+                            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <span class="sidebar-title">InventorySys</span>
+                </a>
+            </div>
+
+            <div class="filter-panel" style="border: none; border-radius: 0; flex: 1; overflow-y: auto;">
+                <div class="filter-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 20px; height: 20px;">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                    <div>
+                        <div class="filter-title">Filters</div>
+                        <div class="filter-subtitle">Refine your view</div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Categories</div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="electronics" checked>
+                            Electronics
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="office-supplies">
+                            Office Supplies
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="furniture">
+                            Furniture
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="category" value="software">
+                            Software
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Suppliers</div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="supplier" value="global-tech">
+                            Global Tech
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="supplier" value="office-solutions" checked>
+                            Office Solutions
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="supplier" value="modern-furnishings" checked>
+                            Modern Furnishings
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-section-title">Status</div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="all" checked>
+                            All
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="in-stock">
+                            In Stock
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="low-stock">
+                            Low Stock
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="status" value="out-of-stock">
+                            Out of Stock
+                        </label>
+                    </div>
+                </div>
+
+                <div style="padding: var(--space-4) 0;">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="applyFilters()">Apply Filters</button>
+                    <button class="btn btn-ghost" style="width: 100%; margin-top: var(--space-2);"
+                        onclick="clearFilters()">Clear All</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" style="margin-left: 260px;">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Inventory Items</h1>
+                <div class="page-actions">
+                    <a href="stock-adjustment.html" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Add New Item
+                    </a>
+                    <div class="user-avatar" style="width: 36px; height: 36px; margin-left: var(--space-2);">
+                        <span style="font-size: 12px;">U</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Bulk Actions -->
+            <div class="flex-between mb-4" style="gap: var(--space-4);">
+                <div class="search-input-wrapper" style="flex: 1; max-width: 400px;">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <input type="text" class="form-input" placeholder="Search by Name or SKU..." data-search="tbody tr">
+                </div>
+
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                    <span class="text-sm text-muted selected-count">2 items selected</span>
+                    <select class="form-select" style="width: auto; min-width: 140px;">
+                        <option>Bulk Actions</option>
+                        <option value="delete">Delete Selected</option>
+                        <option value="export">Export Selected</option>
+                        <option value="update-stock">Update Stock</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">
+                                <input type="checkbox" aria-label="Select all items">
+                            </th>
+                            <th>Item Name</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Supplier</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th style="width: 40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-id="1">
+                            <td>
+                                <input type="checkbox" checked aria-label="Select Wireless Mouse">
+                            </td>
+                            <td class="font-medium">Wireless Mouse</td>
+                            <td class="text-muted">WM-1024</td>
+                            <td>Electronics</td>
+                            <td>Global Tech</td>
+                            <td>120</td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: var(--space-1);"
+                                    aria-label="More options">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="6" r="1.5" />
+                                        <circle cx="12" cy="12" r="1.5" />
+                                        <circle cx="12" cy="18" r="1.5" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-id="2">
+                            <td>
+                                <input type="checkbox" aria-label="Select Ergonomic Chair">
+                            </td>
+                            <td class="font-medium">Ergonomic Chair</td>
+                            <td class="text-muted">EC-2022</td>
+                            <td>Furniture</td>
+                            <td>Modern Furnishings</td>
+                            <td>8</td>
+                            <td><span class="badge badge-warning">Low Stock</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: var(--space-1);"
+                                    aria-label="More options">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="6" r="1.5" />
+                                        <circle cx="12" cy="12" r="1.5" />
+                                        <circle cx="12" cy="18" r="1.5" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-id="3">
+                            <td>
+                                <input type="checkbox" checked aria-label="Select A4 Printer Paper">
+                            </td>
+                            <td class="font-medium">A4 Printer Paper</td>
+                            <td class="text-muted">PP-A4-500</td>
+                            <td>Office Supplies</td>
+                            <td>Office Solutions</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">Out of Stock</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: var(--space-1);"
+                                    aria-label="More options">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="6" r="1.5" />
+                                        <circle cx="12" cy="12" r="1.5" />
+                                        <circle cx="12" cy="18" r="1.5" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-id="4">
+                            <td>
+                                <input type="checkbox" aria-label="Select Project Management Tool">
+                            </td>
+                            <td class="font-medium">Project Management Tool</td>
+                            <td class="text-muted">PMT-S-YR</td>
+                            <td>Software</td>
+                            <td>Global Tech</td>
+                            <td>50</td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td>
+                                <button class="btn btn-ghost" style="padding: var(--space-1);"
+                                    aria-label="More options">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="6" r="1.5" />
+                                        <circle cx="12" cy="12" r="1.5" />
+                                        <circle cx="12" cy="18" r="1.5" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="table-footer">
+                    <span>Showing 1 to 10 of 97 results</span>
+                    <div style="display: flex; align-items: center; gap: var(--space-4);">
+                        <div style="display: flex; align-items: center; gap: var(--space-2);">
+                            <span>Items per page:</span>
+                            <select class="form-select" style="width: auto; min-width: 70px; height: 32px;">
+                                <option>25</option>
+                                <option>50</option>
+                                <option>100</option>
+                            </select>
+                        </div>
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled aria-label="Previous page">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg>
+                            </button>
+                            <button class="pagination-btn" aria-label="Next page">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

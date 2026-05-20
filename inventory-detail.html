@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ergonomic Office Chair - Product details, stock information, and activity log.">
+    <title>Ergonomic Office Chair - Inventory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <span>AU</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">admin@example.com</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                    <span>Inventory</span>
+                </a>
+                <a href="suppliers.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    <span>Suppliers</span>
+                </a>
+                <a href="purchase-order.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                        <path d="M3 6h18M16 10a4 4 0 01-8 0" />
+                    </svg>
+                    <span>Orders</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="stock-adjustment.html" class="btn btn-primary"
+                    style="margin: 0 var(--space-4); width: calc(100% - var(--space-8));">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    Add New Item
+                </a>
+                <a href="#" class="nav-item" style="margin-top: var(--space-4);">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                    </svg>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="inventory.html">Inventory</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="inventory.html">All Items</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>Ergonomic Office Chair</span>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Ergonomic Office Chair</h1>
+                <div class="page-actions">
+                    <button class="btn btn-secondary">Edit</button>
+                    <button class="btn btn-secondary">Duplicate</button>
+                    <button class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div style="display: grid; grid-template-columns: 350px 1fr; gap: var(--space-6);">
+                <!-- Left Column - Product Image -->
+                <div>
+                    <div class="card" style="padding: var(--space-4);">
+                        <div class="image-gallery">
+                            <div class="gallery-main" style="background: #F8FAFC;">
+                                <svg viewBox="0 0 100 100" style="width: 80%; height: 80%;">
+                                    <rect x="30" y="60" width="40" height="5" fill="#64748B" />
+                                    <ellipse cx="50" cy="90" rx="20" ry="5" fill="#94A3B8" />
+                                    <rect x="45" y="65" width="10" height="25" fill="#475569" />
+                                    <path d="M25 20 Q25 60 35 60 L65 60 Q75 60 75 20 Q75 5 50 5 Q25 5 25 20"
+                                        fill="#D97706" />
+                                    <path d="M30 25 Q30 55 38 55 L62 55 Q70 55 70 25 Q70 12 50 12 Q30 12 30 25"
+                                        fill="#F59E0B" />
+                                </svg>
+                            </div>
+                            <div class="gallery-thumbs">
+                                <div class="gallery-thumb active" onclick="selectGalleryImage(this)">
+                                    <svg viewBox="0 0 40 40" style="width: 100%; height: 100%;">
+                                        <rect x="12" y="25" width="16" height="2" fill="#64748B" />
+                                        <rect x="18" y="27" width="4" height="10" fill="#475569" />
+                                        <path d="M10 8 Q10 24 14 24 L26 24 Q30 24 30 8 Q30 2 20 2 Q10 2 10 8"
+                                            fill="#D97706" />
+                                    </svg>
+                                </div>
+                                <div class="gallery-thumb" onclick="selectGalleryImage(this)">
+                                    <svg viewBox="0 0 40 40" style="width: 100%; height: 100%;">
+                                        <rect x="12" y="25" width="16" height="2" fill="#64748B" />
+                                        <rect x="18" y="27" width="4" height="10" fill="#475569" />
+                                        <path d="M10 8 Q10 24 14 24 L26 24 Q30 24 30 8 Q30 2 20 2 Q10 2 10 8"
+                                            fill="#F59E0B" />
+                                    </svg>
+                                </div>
+                                <div class="gallery-thumb" onclick="selectGalleryImage(this)">
+                                    <svg viewBox="0 0 40 40" style="width: 100%; height: 100%;">
+                                        <rect x="12" y="25" width="16" height="2" fill="#64748B" />
+                                        <rect x="18" y="27" width="4" height="10" fill="#475569" />
+                                        <path d="M10 8 Q10 24 14 24 L26 24 Q30 24 30 8 Q30 2 20 2 Q10 2 10 8"
+                                            fill="#1E293B" />
+                                    </svg>
+                                </div>
+                                <div class="gallery-thumb" onclick="selectGalleryImage(this)">
+                                    <svg viewBox="0 0 40 40" style="width: 100%; height: 100%;">
+                                        <rect x="12" y="25" width="16" height="2" fill="#64748B" />
+                                        <rect x="18" y="27" width="4" height="10" fill="#475569" />
+                                        <path d="M10 8 Q10 24 14 24 L26 24 Q30 24 30 8 Q30 2 20 2 Q10 2 10 8"
+                                            fill="#78350F" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-grid mt-4"
+                            style="padding-top: var(--space-4); border-top: 1px solid var(--border);">
+                            <div class="info-row">
+                                <span class="info-label">SKU</span>
+                                <span class="info-value">CHR-ERG-001</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">UPC</span>
+                                <span class="info-value">850003421098</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Product Details -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+                    <!-- General Information -->
+                    <div class="card">
+                        <h3 class="card-title mb-4">General Information</h3>
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Category</span>
+                                <span class="info-value">Office Furniture > Chairs</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Brand</span>
+                                <span class="info-value">ErgoMax</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Description</span>
+                                <span class="info-value">A premium ergonomic office chair designed for maximum comfort
+                                    and support during long work hours. Features adjustable lumbar support, armrests,
+                                    and a breathable mesh back.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stock Details -->
+                    <div class="card">
+                        <h3 class="card-title mb-4">Stock Details</h3>
+                        <span class="badge badge-warning mb-4">Low Stock</span>
+
+                        <div style="margin-bottom: var(--space-4);">
+                            <div class="flex-between mb-2">
+                                <span class="text-sm">Stock Level: <span class="text-primary font-semibold">12</span> /
+                                    100</span>
+                                <span class="text-sm text-muted">Reorder at <span class="font-semibold">20</span></span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill low" style="width: 12%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="stock-metrics">
+                            <div>
+                                <div class="stock-metric-value">12</div>
+                                <div class="stock-metric-label">On Hand</div>
+                            </div>
+                            <div>
+                                <div class="stock-metric-value">50</div>
+                                <div class="stock-metric-label">On Order</div>
+                            </div>
+                            <div>
+                                <div class="stock-metric-value">5</div>
+                                <div class="stock-metric-label">Committed</div>
+                            </div>
+                            <div>
+                                <div class="stock-metric-value">57</div>
+                                <div class="stock-metric-label">Available</div>
+                            </div>
+                        </div>
+
+                        <div class="info-row mt-4">
+                            <span class="info-label">Warehouse Location</span>
+                            <span class="info-value">Aisle 5, Bay 12, Shelf C</span>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Information -->
+                    <div class="card">
+                        <h3 class="card-title mb-4">Supplier Information</h3>
+                        <div class="info-grid">
+                            <div class="info-row">
+                                <span class="info-label">Supplier</span>
+                                <span class="info-value"><a href="#">Comfort Seating Inc.</a></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Supplier SKU</span>
+                                <span class="info-value">CS-PRO-BLK</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cost Price</span>
+                                <span class="info-value font-semibold">$125.50</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Tabs -->
+                    <div class="card">
+                        <div class="tabs" data-tabs>
+                            <button class="tab active" data-tab="activity">Activity Log</button>
+                            <button class="tab" data-tab="purchase">Purchase History</button>
+                            <button class="tab" data-tab="notes">Notes</button>
+                        </div>
+
+                        <div class="tab-content active" data-tab-content="activity">
+                            <table class="table"
+                                style="margin: calc(-1 * var(--space-6)); margin-top: 0; width: calc(100% + var(--space-6) * 2);">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted">2023-10-26<br>14:30</td>
+                                        <td>Jane Doe</td>
+                                        <td>Stock Adjustment</td>
+                                        <td>Quantity changed from 15 to 12 (Cycle Count)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">2023-10-22<br>10:15</td>
+                                        <td>Admin User</td>
+                                        <td>Item Edited</td>
+                                        <td>Reorder point changed from 25 to 20</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">2023-10-20<br>09:00</td>
+                                        <td>System</td>
+                                        <td>Item Received</td>
+                                        <td>+50 units from PO #78910</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">2023-10-15<br>11:45</td>
+                                        <td>Admin User</td>
+                                        <td>Item Created</td>
+                                        <td>-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="tab-content" data-tab-content="purchase">
+                            <p class="text-muted">Purchase history will be displayed here.</p>
+                        </div>
+
+                        <div class="tab-content" data-tab-content="notes">
+                            <p class="text-muted">Notes and comments will be displayed here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Inventory Management Dashboard - Track inventory value, stock levels, and low-stock items at a glance.">
+    <title>Dashboard - Inventory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <span>MI</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Metropolis Inc.</div>
+                    <div class="user-role">Workspace Admin</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                    <span>Products</span>
+                </a>
+                <a href="purchase-order.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                        <rect x="9" y="3" width="6" height="4" rx="1" />
+                        <path d="M9 12h6M9 16h6" />
+                    </svg>
+                    <span>Orders</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Reports</span>
+                </a>
+                <a href="low-stock-alerts.html" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="stock-adjustment.html" class="btn btn-primary"
+                    style="margin: 0 var(--space-4); width: calc(100% - var(--space-8));">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v8M8 12h8" />
+                    </svg>
+                    Add New Product
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Inventory Overview</h1>
+                </div>
+                <div class="page-actions">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <select class="form-select" style="width: auto; min-width: 140px;">
+                            <option>Last 30 Days</option>
+                            <option>Last 7 Days</option>
+                            <option>Last 90 Days</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <a href="stock-adjustment.html" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 8v8M8 12h8" />
+                        </svg>
+                        Add Product
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-label">Total Inventory Value</div>
+                    <div class="stat-value">$1,234,567</div>
+                    <div class="stat-change positive">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17l5-5 5 5M7 7l5 5 5-5" />
+                        </svg>
+                        +2.5%
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Items in Stock</div>
+                    <div class="stat-value">12,890</div>
+                    <div class="stat-change negative">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 7l5 5 5-5M7 17l5-5 5 5" />
+                        </svg>
+                        -0.5%
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Items Low on Stock</div>
+                    <div class="stat-value">56</div>
+                    <div class="stat-change positive">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17l5-5 5 5M7 7l5 5 5-5" />
+                        </svg>
+                        +12%
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending Orders</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-change positive">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17l5-5 5 5M7 7l5 5 5-5" />
+                        </svg>
+                        +5%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid-2 mb-6">
+                <!-- Top Selling Items -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Top Selling Items</h3>
+                            <div class="stat-value" style="margin-top: var(--space-2);">1,230 Units</div>
+                            <div class="stat-change positive" style="margin-top: var(--space-1);">
+                                Last 30 Days +15.2%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="height: 180px; align-items: flex-end;">
+                        <div style="text-align: center;">
+                            <div class="chart-bar" style="height: 80px; background: #93C5FD;"></div>
+                            <div class="text-xs text-muted mt-2">Item A</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="chart-bar" style="height: 110px; background: #60A5FA;"></div>
+                            <div class="text-xs text-muted mt-2">Item B</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="chart-bar" style="height: 150px; background: #2563EB;"></div>
+                            <div class="text-xs text-muted mt-2">Item C</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="chart-bar" style="height: 90px; background: #93C5FD;"></div>
+                            <div class="text-xs text-muted mt-2">Item D</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="chart-bar" style="height: 70px; background: #BFDBFE;"></div>
+                            <div class="text-xs text-muted mt-2">Item E</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock Levels by Category -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Stock Levels by Category</h3>
+                            <div class="stat-value" style="margin-top: var(--space-2);">8,450 Units</div>
+                            <div class="stat-change negative" style="margin-top: var(--space-1);">
+                                Last 30 Days -1.8%
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; padding: var(--space-6);">
+                        <div style="position: relative; width: 200px; height: 200px;">
+                            <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                                <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#E2E8F0"
+                                    stroke-width="3"></circle>
+                                <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#2563EB"
+                                    stroke-width="3" stroke-dasharray="35 65" stroke-dashoffset="0"></circle>
+                                <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#22C55E"
+                                    stroke-width="3" stroke-dasharray="25 75" stroke-dashoffset="-35"></circle>
+                                <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#F59E0B"
+                                    stroke-width="3" stroke-dasharray="20 80" stroke-dashoffset="-60"></circle>
+                                <circle cx="18" cy="18" r="15.91549430918954" fill="transparent" stroke="#EF4444"
+                                    stroke-width="3" stroke-dasharray="15 85" stroke-dashoffset="-80"></circle>
+                            </svg>
+                            <div
+                                style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <div class="text-xs text-muted">Stock levels</div>
+                            </div>
+                        </div>
+                        <div
+                            style="display: flex; flex-direction: column; gap: var(--space-2); margin-left: var(--space-6); justify-content: center;">
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <span
+                                    style="width: 12px; height: 12px; background: #2563EB; border-radius: 2px;"></span>
+                                <span class="text-sm">Electronics 35%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <span
+                                    style="width: 12px; height: 12px; background: #22C55E; border-radius: 2px;"></span>
+                                <span class="text-sm">Furniture 25%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <span
+                                    style="width: 12px; height: 12px; background: #F59E0B; border-radius: 2px;"></span>
+                                <span class="text-sm">Office 20%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <span
+                                    style="width: 12px; height: 12px; background: #EF4444; border-radius: 2px;"></span>
+                                <span class="text-sm">Software 15%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock Summary -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Low Stock Summary</h3>
+                        <p class="card-subtitle">Items that are below their re-order threshold.</p>
+                    </div>
+                </div>
+                <div class="table-wrapper" style="border: none; border-radius: 0;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>SKU</th>
+                                <th>On Hand</th>
+                                <th>Re-order At</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ergonomic Mouse</td>
+                                <td class="text-muted">SKU-45621</td>
+                                <td>8</td>
+                                <td class="text-muted">10</td>
+                                <td><span class="badge badge-warning">Low Stock</span></td>
+                                <td><a href="#" class="text-primary font-medium">Re-order</a></td>
+                            </tr>
+                            <tr>
+                                <td>Mechanical Keyboard</td>
+                                <td class="text-muted">SKU-78934</td>
+                                <td class="text-danger">3</td>
+                                <td class="text-muted">5</td>
+                                <td><span class="badge badge-danger">Very Low</span></td>
+                                <td><a href="#" class="text-primary font-medium">Re-order</a></td>
+                            </tr>
+                            <tr>
+                                <td>4K Monitor</td>
+                                <td class="text-muted">SKU-12345</td>
+                                <td>12</td>
+                                <td class="text-muted">15</td>
+                                <td><span class="badge badge-warning">Low Stock</span></td>
+                                <td><a href="#" class="text-primary font-medium">Re-order</a></td>
+                            </tr>
+                            <tr>
+                                <td>USB-C Hub</td>
+                                <td class="text-muted">SKU-67890</td>
+                                <td>21</td>
+                                <td class="text-muted">20</td>
+                                <td><span class="badge badge-success">OK</span></td>
+                                <td><a href="#" class="text-primary font-medium">Re-order</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
